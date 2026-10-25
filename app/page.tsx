@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ApproachSection } from "@/components/ApproachSection";
+import { BusinessToolSection } from "@/components/BusinessToolSection";
 import { CTASection } from "@/components/CTASection";
 import { MainCover } from "@/components/MainCover";
 import { ProblemsSection } from "@/components/ProblemsSection";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <ProblemsSection />
       <ApproachSection />
       <ProductsSection />
+      <BusinessToolSection id="herramienta-costos-portada" />
       <TechnologyProjectsSection id="proyectos-portada-titulo" />
       <CTASection
         eyebrow="Contacto"

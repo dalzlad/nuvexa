@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { Badge } from "@/components/Badge";
+import { BusinessToolSection } from "@/components/BusinessToolSection";
 import { Container } from "@/components/Container";
 import { CTASection } from "@/components/CTASection";
 import { PageHeader } from "@/components/PageHeader";
@@ -24,8 +25,8 @@ const hasAvailable = availableProducts.length > 0;
 
 // Mientras no haya productos publicados, el texto describe el estado real del catálogo.
 const description = hasAvailable
-  ? "Explora nuestro software para procesos empresariales. Los proyectos de robótica e IoT están en una sección independiente más abajo."
-  : "Conoce el software que desarrollamos para procesos empresariales. Más abajo encontrarás, por separado, nuestros proyectos de robótica e IoT.";
+  ? "Explora nuestros productos de software y herramientas para procesos empresariales. Los proyectos de robótica e IoT están en una sección independiente más abajo."
+  : "Conoce el software en desarrollo y la herramienta para calcular costos y rentabilidad. Más abajo encontrarás por separado los proyectos de robótica e IoT.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Productos",
@@ -135,6 +136,8 @@ export default function ProductsPage() {
           </Container>
         </section>
       )}
+
+      <BusinessToolSection />
 
       <TechnologyProjectsSection />
 
