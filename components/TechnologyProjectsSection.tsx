@@ -24,7 +24,7 @@ const projects = [
 /** Proyectos de robótica e IoT, presentados como una categoría distinta del software SaaS. */
 export function TechnologyProjectsSection({ id = "proyectos-tecnologicos" }: { id?: string }) {
   return (
-    <section aria-labelledby={id} className="py-16 sm:py-24">
+    <section aria-labelledby={id} className="py-16 sm:py-24" data-hide-mobile-cta>
       <Container>
         <SectionTitle
           id={id}

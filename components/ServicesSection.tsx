@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 /** Capacidades en la portada: composición en mosaico, con el primer y el último servicio a doble ancho. */
 export function ServicesSection() {
   return (
-    <section aria-labelledby="servicios-titulo" className="py-20 sm:py-28">
+    <section aria-labelledby="servicios-titulo" className="py-20 sm:py-28" data-hide-mobile-cta>
       <Container>
         <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionTitle

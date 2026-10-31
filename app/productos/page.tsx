@@ -58,7 +58,7 @@ export default function ProductsPage() {
       </PageHeader>
 
       {hasAvailable && (
-        <section aria-labelledby="disponibles-titulo" className="pt-16 sm:pt-24">
+        <section aria-labelledby="disponibles-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
           <Container>
             <h2 id="disponibles-titulo" className="text-2xl font-semibold tracking-tight text-foreground">
               Productos de software disponibles
@@ -81,7 +81,7 @@ export default function ProductsPage() {
       )}
 
       {upcomingProducts.length > 0 && (
-        <section aria-labelledby="proximamente-titulo" className="pt-16 sm:pt-24">
+        <section aria-labelledby="proximamente-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
           <Container>
             <SectionTitle
               id="proximamente-titulo"
@@ -141,7 +141,7 @@ export default function ProductsPage() {
 
       <TechnologyProjectsSection />
 
-      <section aria-labelledby="a-medida-titulo" className="pt-16 sm:pt-24">
+      <section aria-labelledby="a-medida-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
         <Container>
           <div className="relative isolate grid overflow-hidden rounded-3xl border border-primary/20 bg-brand-soft/60 lg:grid-cols-[1.1fr_1fr]">
             <div
@@ -181,9 +181,9 @@ export default function ProductsPage() {
         />
       ) : (
         <CTASection
-          title="¿Quieres conocer un producto antes de su lanzamiento?"
-          description="Cuéntanos qué proceso quieres resolver y revisamos si conviene un producto o una solución a medida."
-          primary={{ label: productActions.info, href: "/contacto" }}
+          title="¿Qué proceso quieres mejorar?"
+          description="Cuéntanos qué necesitas. Te orientamos entre nuestros productos, la herramienta de costos y rentabilidad o un desarrollo a medida."
+          primary={{ label: "Hablemos de tu proyecto", href: "/contacto" }}
           secondary={{ label: "Ver servicios", href: "/servicios" }}
         />
       )}

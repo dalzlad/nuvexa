@@ -13,7 +13,7 @@ const SHOW_AFTER = 520;
 
 /**
  * Acceso rápido a contacto en móvil: aparece tras pasar la portada y se oculta
- * mientras se ve otra llamada a la acción o el pie de página (`data-hide-mobile-cta`).
+ * mientras se ven enlaces o llamadas a la acción importantes (`data-hide-mobile-cta`).
  * No se muestra en la propia página de contacto.
  */
 export function MobileCTA({ cta }: { cta: NavLink }) {
