@@ -1,3 +1,4 @@
+import { webApps } from "./apps";
 import { availableProducts } from "./products";
 import { services } from "./services";
 
@@ -24,6 +25,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Productos",
     links: [
       { label: "Catálogo", href: "/productos" },
+      ...webApps.map((app) => ({ label: app.name, href: `/productos#${app.id}` })),
       ...availableProducts.map((p) => ({
         label: p.name,
         href: `/productos/${p.slug}`,

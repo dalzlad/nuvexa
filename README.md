@@ -2,7 +2,7 @@
 
 Sitio oficial de NUVEXA, empresa de software: desarrollo de software a medida, automatización de procesos, integración de sistemas e inteligencia artificial aplicada a procesos empresariales.
 
-NUVEXA también desarrolla productos SaaS propios. Hoy ninguno está disponible comercialmente: el catálogo los muestra como **"Próximamente"** y el sitio no les atribuye funcionalidades.
+NUVEXA también desarrolla productos SaaS propios. Las aplicaciones web ya publicadas (`content/apps.ts`) se abren en su propio sitio. Los productos del catálogo SaaS (`content/products.ts`) aún no están disponibles comercialmente: se muestran como **"Próximamente"** y el sitio no les atribuye funcionalidades.
 
 **Stack:** Next.js 16 (App Router, Server Actions) · React 19 · TypeScript · Tailwind CSS 4 (+ `tw-animate-css`) · shadcn/ui sobre Radix · `class-variance-authority` · Lucide · `cn()` con clsx + tailwind-merge (`lib/utils.ts`) · fuentes Geist y Geist Mono (`next/font/google`).
 
@@ -44,10 +44,10 @@ Copia `.env.example` a `.env.local` y completa:
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Portada: sección principal con ilustración conceptual (`MainCover` + `HeroVisual`), capacidades en mosaico (`ServicesSection`), problema empresarial sobre fondo oscuro (`ProblemsSection`), enfoque de trabajo con etapas y principios (`ApproachSection`), franja de productos con su estado (`ProductsSection`) y llamada a la acción (`CTASection`). |
+| `/` | Portada: sección principal con ilustración conceptual (`MainCover` + `HeroVisual`), capacidades en mosaico (`ServicesSection`), aplicaciones listas para usar (`AppsSection`), problema empresarial sobre fondo oscuro (`ProblemsSection`), enfoque de trabajo con etapas y principios (`ApproachSection`), franja de productos con su estado (`ProductsSection`) y llamada a la acción (`CTASection`). |
 | `/servicios` | Encabezado con índice de servicios, un bloque por servicio (problema, qué construimos, ejemplos, enlace al formulario con el motivo preseleccionado; ancla `#<id>`), etapas de trabajo y llamada a la acción. |
 | `/empresa` | Presentación, "Quiénes somos" (`content/company.ts`), las dos formas de trabajo (productos propios y soluciones a medida), valores (`content/values.ts`) y llamada a la acción. |
-| `/productos` | Catálogo: productos disponibles (si los hay), productos en desarrollo con su estado, bloque de desarrollo a medida y una llamada a la acción que cambia según haya o no productos disponibles. |
+| `/productos` | Catálogo: aplicaciones listas para usar (ancla `#<id>`), productos disponibles (si los hay), productos en desarrollo con su estado, bloque de desarrollo a medida y una llamada a la acción que cambia según haya o no productos disponibles. |
 | `/productos/<slug>` | Página de producto disponible o página "Próximamente" (ver [Productos](#productos)). |
 | `/contacto` | Introducción, formulario, "Cómo seguimos" y correo de contacto. |
 | `not-found.tsx` | Página 404 con accesos a las secciones principales. |
@@ -71,6 +71,7 @@ content/
   site.ts                    Datos globales de la marca. Solo servidor
   company.ts                 Textos de /empresa
   services.ts                Servicios y etapas de trabajo (workSteps)
+  apps.ts                    Aplicaciones web publicadas (portada, /productos y pie de página)
   products.ts                Catálogo de productos
   product-visibility.ts      Slugs de productos ocultos (sin dependencias; lo usa next.config.ts)
   contact.ts                 Opciones de "¿Qué necesitas?". Solo servidor

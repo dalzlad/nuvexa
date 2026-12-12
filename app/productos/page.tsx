@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { AppsSection } from "@/components/AppsSection";
 import { Badge } from "@/components/Badge";
-import { BusinessToolSection } from "@/components/BusinessToolSection";
 import { Container } from "@/components/Container";
 import { CTASection } from "@/components/CTASection";
 import { PageHeader } from "@/components/PageHeader";
@@ -12,6 +12,7 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { ServiceVisual } from "@/components/ServiceVisual";
 import { TechnologyProjectsSection } from "@/components/TechnologyProjectsSection";
 import { Button } from "@/components/ui/button";
+import { webApps } from "@/content/apps";
 import {
   availableProducts,
   productActions,
@@ -25,8 +26,8 @@ const hasAvailable = availableProducts.length > 0;
 
 // Mientras no haya productos publicados, el texto describe el estado real del catálogo.
 const description = hasAvailable
-  ? "Explora nuestros productos de software y herramientas para procesos empresariales. Los proyectos de robótica e IoT están en una sección independiente más abajo."
-  : "Conoce el software en desarrollo y la herramienta para calcular costos y rentabilidad. Más abajo encontrarás por separado los proyectos de robótica e IoT.";
+  ? "Usa hoy nuestras aplicaciones web y explora los productos de software para procesos empresariales, además de los proyectos de robótica e IoT."
+  : "Usa hoy nuestras aplicaciones para cotizar, administrar arriendos, crear invitaciones y calcular costos. También puedes conocer el software en desarrollo y los proyectos de robótica e IoT.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Productos",
@@ -40,10 +41,13 @@ export default function ProductsPage() {
       <PageHeader
         id="productos-titulo"
         eyebrow="Productos"
-        title="Software para la operación de tu empresa"
+        title="Aplicaciones y software para tu día a día"
         description={description}
       >
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <Badge tone="brand" dot>
+            {webApps.length} aplicaciones listas para usar
+          </Badge>
           {hasAvailable && (
             <Badge tone="brand" dot>
               {availableProducts.length} {availableProducts.length === 1 ? "disponible" : "disponibles"}
@@ -56,6 +60,8 @@ export default function ProductsPage() {
           )}
         </div>
       </PageHeader>
+
+      <AppsSection />
 
       {hasAvailable && (
         <section aria-labelledby="disponibles-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
@@ -137,8 +143,6 @@ export default function ProductsPage() {
         </section>
       )}
 
-      <BusinessToolSection />
-
       <TechnologyProjectsSection />
 
       <section aria-labelledby="a-medida-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
@@ -182,7 +186,7 @@ export default function ProductsPage() {
       ) : (
         <CTASection
           title="¿Qué proceso quieres mejorar?"
-          description="Cuéntanos qué necesitas. Te orientamos entre nuestros productos, la herramienta de costos y rentabilidad o un desarrollo a medida."
+          description="Cuéntanos qué necesitas. Te orientamos entre nuestras aplicaciones, los productos en desarrollo o un desarrollo a medida."
           primary={{ label: "Hablemos de tu proyecto", href: "/contacto" }}
           secondary={{ label: "Ver servicios", href: "/servicios" }}
         />
