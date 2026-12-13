@@ -8,12 +8,12 @@ import { site } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-ink text-ink-foreground" data-hide-mobile-cta>
+    <footer className="relative isolate overflow-hidden bg-ink text-ink-foreground">
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-grid [--grid-color:oklch(1_0_0/0.05)] mask-[linear-gradient(to_bottom,black,transparent_70%)]"
       />
-      <Container className="pt-16 pb-10 sm:pt-20">
+      <Container className="pt-16 pb-[calc(var(--tab-bar)+env(safe-area-inset-bottom)+2rem)] sm:pt-20 md:pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr] lg:gap-16">
           <div className="max-w-sm">
             <Logo tone="dark" />

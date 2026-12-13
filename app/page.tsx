@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
 import { ApproachSection } from "@/components/ApproachSection";
-import { AppsSection } from "@/components/AppsSection";
+import { AppsStrip } from "@/components/AppsStrip";
 import { CTASection } from "@/components/CTASection";
 import { MainCover } from "@/components/MainCover";
-import { ProblemsSection } from "@/components/ProblemsSection";
 import { ProductsSection } from "@/components/ProductsSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TechnologyProjectsSection } from "@/components/TechnologyProjectsSection";
@@ -17,9 +16,8 @@ export default function HomePage() {
   return (
     <>
       <MainCover />
+      <AppsStrip />
       <ServicesSection />
-      <AppsSection />
-      <ProblemsSection />
       <ApproachSection />
       <ProductsSection />
       <TechnologyProjectsSection id="proyectos-portada-titulo" />

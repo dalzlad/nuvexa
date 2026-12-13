@@ -9,7 +9,7 @@ import { webApps } from "@/content/apps";
 /** Aplicaciones web publicadas (content/apps.ts), que se abren en su propio sitio. */
 export function AppsSection({ id = "aplicaciones" }: { id?: string }) {
   return (
-    <section aria-labelledby={id} className="py-16 sm:py-24" data-hide-mobile-cta>
+    <section aria-labelledby={id} className="py-16 sm:py-24">
       <Container>
         <SectionTitle
           id={id}

@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/Footer";
-import { MobileCTA } from "@/components/MobileCTA";
+import { MobileTabBar } from "@/components/MobileTabBar";
 import { Navbar } from "@/components/Navbar";
-import { contactLink } from "@/content/navigation";
 import { site } from "@/content/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -62,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <MobileCTA cta={contactLink} />
+        <MobileTabBar />
       </body>
     </html>
   );

@@ -44,7 +44,7 @@ Copia `.env.example` a `.env.local` y completa:
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Portada: sección principal con ilustración conceptual (`MainCover` + `HeroVisual`), capacidades en mosaico (`ServicesSection`), aplicaciones listas para usar (`AppsSection`), problema empresarial sobre fondo oscuro (`ProblemsSection`), enfoque de trabajo con etapas y principios (`ApproachSection`), franja de productos con su estado (`ProductsSection`) y llamada a la acción (`CTASection`). |
+| `/` | Portada: sección principal con el buscador guiado "¿Qué quieres resolver?" (`MainCover` + `NeedFinder`), aplicaciones (`AppsStrip`), lista breve de servicios (`ServicesSection` + `HeroVisual`), enfoque de trabajo con etapas y principios (`ApproachSection`), franja de productos con su estado (`ProductsSection`), robótica e IoT (`TechnologyProjectsSection`) y llamada a la acción (`CTASection`). |
 | `/servicios` | Encabezado con índice de servicios, un bloque por servicio (problema, qué construimos, ejemplos, enlace al formulario con el motivo preseleccionado; ancla `#<id>`), etapas de trabajo y llamada a la acción. |
 | `/empresa` | Presentación, "Quiénes somos" (`content/company.ts`), las dos formas de trabajo (productos propios y soluciones a medida), valores (`content/values.ts`) y llamada a la acción. |
 | `/productos` | Catálogo: aplicaciones listas para usar (ancla `#<id>`), productos disponibles (si los hay), productos en desarrollo con su estado, bloque de desarrollo a medida y una llamada a la acción que cambia según haya o no productos disponibles. |
@@ -66,12 +66,13 @@ app/
   layout.tsx                 Fuentes, encabezado, pie de página y enlace "Saltar al contenido"
   sitemap.ts robots.ts opengraph-image.tsx icon.svg not-found.tsx
 components/                  Componentes del sitio (ver "Sistema visual")
-components/ui/               Componentes shadcn/ui (button, input, label, select, sheet, textarea)
+components/ui/               Componentes shadcn/ui (button, input, label, sheet, textarea)
 content/
   site.ts                    Datos globales de la marca. Solo servidor
   company.ts                 Textos de /empresa
   services.ts                Servicios y etapas de trabajo (workSteps)
   apps.ts                    Aplicaciones web publicadas (portada, /productos y pie de página)
+  needs.ts                   Necesidades del buscador de la portada → aplicación o servicio
   products.ts                Catálogo de productos
   product-visibility.ts      Slugs de productos ocultos (sin dependencias; lo usa next.config.ts)
   contact.ts                 Opciones de "¿Qué necesitas?". Solo servidor
@@ -97,7 +98,7 @@ next.config.ts               Redirecciones temporales de productos ocultos
 - **Tipografía:** Geist para el texto y Geist Mono para etiquetas, numeraciones y detalles técnicos. La escala de títulos está centralizada en `SectionTitle` (`headingStyles`).
 - **Componentes compartidos:**
   - Estructura: `Container` (ancho máximo común), `SectionTitle`, `PageHeader` (encabezado de páginas internas), `Backdrop` (retícula y halos de fondo).
-  - Navegación: `Navbar`, `NavLinks`, `MobileMenu` (panel lateral con botón de cierre de 44 × 44 px), `Footer`, `Logo`.
+  - Navegación: `Navbar`, `NavLinks`, `MobileMenu` (panel lateral con botón de cierre de 44 × 44 px), `MobileTabBar` (navegación inferior en móvil), `Footer`, `Logo`.
   - Bloques: `CTASection`, `Badge`, `ProcessFlow`, `ProductCard`, `ServiceCard`.
   - Ilustraciones: `HeroVisual` y `ServiceVisual`, conceptuales y en SVG/CSS (no muestran productos ni datos reales).
 - `components/CoverMockup.tsx` es una maqueta de PedidoFlow reservada para cuando se publique. Hoy no se importa en ninguna página.
@@ -169,6 +170,8 @@ Contrato del webhook:
 ## Tareas frecuentes
 
 **Agregar un producto:** añade una entrada en `content/products.ts` (ver [Productos](#productos)). Para mantenerlo fuera del sitio público, agrega su slug a `content/product-visibility.ts`.
+
+**Agregar una aplicación:** añade una entrada en `content/apps.ts` y, si debe salir en el buscador de la portada, otra en `content/needs.ts`.
 
 **Agregar un servicio:** añade una entrada en `content/services.ts`. Se refleja en `/servicios`, la portada y el formulario, y en el pie de página si tiene `showInFooter: true`.
 

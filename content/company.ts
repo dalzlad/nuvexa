@@ -16,11 +16,11 @@ export const companyFocus = {
   title: "Dos formas de resolver un mismo tipo de problema",
   items: [
     {
-      title: "Productos SaaS",
+      title: "Aplicaciones y productos propios",
       description:
-        "Productos propios en desarrollo para procesos operativos que comparten muchas empresas. Puedes conocer su estado en el catálogo.",
+        "Aplicaciones web que ya puedes usar y productos en desarrollo para tareas que comparten muchas personas y empresas.",
       href: "/productos",
-      linkLabel: "Ver estado de los productos",
+      linkLabel: "Ver aplicaciones y productos",
     },
     {
       title: "Soluciones a medida",

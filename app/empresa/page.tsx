@@ -86,7 +86,7 @@ export default function CompanyPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="enfoque-titulo" className="border-y bg-muted/60 py-20 sm:py-28" data-hide-mobile-cta>
+      <section aria-labelledby="enfoque-titulo" className="border-y bg-muted/60 py-20 sm:py-28">
         <Container>
           <SectionTitle id="enfoque-titulo" eyebrow="Qué hacemos" title={companyFocus.title} />
           <div className="relative mt-12 lg:mt-14">

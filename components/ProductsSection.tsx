@@ -14,7 +14,7 @@ export function ProductsSection() {
   if (products.length === 0) return null;
 
   return (
-    <section aria-labelledby="productos-titulo" className="py-20 sm:py-28" data-hide-mobile-cta>
+    <section aria-labelledby="productos-titulo" className="py-20 sm:py-28">
       <Container>
         <div className="reveal grid gap-10 rounded-3xl border bg-card p-6 shadow-surface sm:p-10 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-14 lg:p-12">
           <div>

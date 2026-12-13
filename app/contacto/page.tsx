@@ -35,8 +35,8 @@ export default function ContactPage() {
             as="h1"
             id="contacto-titulo"
             eyebrow="Contacto"
-            title="Cuéntanos qué necesitas."
-            description="Cuéntanos qué proceso quieres automatizar, qué software necesitas o qué sistemas quieres conectar. Revisamos tu caso y te proponemos una forma concreta de abordarlo."
+            title="Cuéntanos qué necesitas"
+            description="Son tres pasos cortos. Revisamos tu caso y te proponemos una forma concreta de abordarlo."
           />
         </div>
 

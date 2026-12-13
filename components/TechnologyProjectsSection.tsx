@@ -4,7 +4,7 @@ import { Badge } from "@/components/Badge";
 import { Container } from "@/components/Container";
 import { SectionTitle } from "@/components/SectionTitle";
 
-const projects = [
+export const technologyProjects = [
   {
     icon: Bot,
     category: "Robótica",
@@ -24,7 +24,7 @@ const projects = [
 /** Proyectos de robótica e IoT, presentados como una categoría distinta del software SaaS. */
 export function TechnologyProjectsSection({ id = "proyectos-tecnologicos" }: { id?: string }) {
   return (
-    <section aria-labelledby={id} className="py-16 sm:py-24" data-hide-mobile-cta>
+    <section aria-labelledby={id} className="py-16 sm:py-24">
       <Container>
         <SectionTitle
           id={id}
@@ -33,7 +33,7 @@ export function TechnologyProjectsSection({ id = "proyectos-tecnologicos" }: { i
           description="Aquí reunimos nuestras iniciativas de robótica e Internet de las cosas (IoT), separadas del catálogo de software empresarial."
         />
         <ul className="reveal-stagger mt-10 grid gap-4 md:grid-cols-2 lg:gap-5">
-          {projects.map(({ icon: Icon, category, title, description, href }) => (
+          {technologyProjects.map(({ icon: Icon, category, title, description, href }) => (
             <li key={title}>
               <article className="group relative flex h-full flex-col rounded-2xl border bg-card p-6 transition-[border-color,box-shadow] hover:border-primary/35 hover:shadow-surface sm:p-7">
                 <div className="flex items-start justify-between gap-3">

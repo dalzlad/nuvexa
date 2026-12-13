@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { AlertCircle, ArrowRight, Check, Info, Loader2, Mail } from "lucide-react";
 import Link from "next/link";
 
@@ -8,7 +8,6 @@ import { submitContact, type ContactFormState } from "@/app/contacto/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { interestLabelFrom, type InterestOption } from "@/lib/interest";
 import { HONEYPOT_FIELD, leadLimits, readLead, SUBMISSION_ID_FIELD, type Lead, type LeadField } from "@/lib/lead-form";
@@ -20,6 +19,9 @@ const initialState: ContactFormState = { status: "idle" };
 const controlClass =
   "bg-background shadow-xs transition-[border-color,box-shadow] hover:border-foreground/25 focus-visible:border-primary focus-visible:ring-primary/15";
 const fieldClass = cn("h-12 px-3.5 text-base sm:h-11 sm:text-sm", controlClass);
+
+/** Orden visual de los campos. */
+const fieldOrder: LeadField[] = ["interest", "message", "name", "company", "email", "phone"];
 
 function buildMailto(contactEmail: string, interestOptions: InterestOption[], lead: Lead) {
   const interestLabel = (value: string) => interestLabelFrom(interestOptions, value);
@@ -56,6 +58,13 @@ export function ContactForm({
 
   const values = "values" in state ? state.values : undefined;
   const errors = state.status === "invalid" ? state.fieldErrors : {};
+
+  // Tras un error de validación, lleva a la persona al primer campo que debe corregir.
+  useEffect(() => {
+    if (state.status !== "invalid") return;
+    const first = fieldOrder.find((name) => state.fieldErrors[name]);
+    if (first) document.getElementById(first)?.focus();
+  }, [state]);
 
   if (state.status === "sent") {
     return (
@@ -102,7 +111,7 @@ export function ContactForm({
       ref={formRef}
       action={formAction}
       // Con JavaScript, el envío se hace aquí y no por `action`: así React no restablece el formulario
-      // al responder y la opción elegida en el Select de Radix no se pierde tras un error.
+      // al responder y lo que la persona escribió o eligió no se pierde tras un error.
       // Sin JavaScript (antes de hidratar), `action` sigue enviando el formulario.
       onSubmit={(event) => {
         event.preventDefault();
@@ -120,10 +129,72 @@ export function ContactForm({
         <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-5 flex w-full items-center gap-3 font-mono text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-          <span className="text-primary">01</span> Tus datos
-          <span aria-hidden="true" className="h-px flex-1 bg-border" />
+      <fieldset
+        id="interest"
+        tabIndex={-1}
+        aria-describedby={errors.interest ? "interest-error" : undefined}
+        className="outline-none"
+      >
+        <legend className="mb-4 flex w-full items-center gap-3 text-base font-semibold tracking-tight text-foreground">
+          <span className="font-mono text-xs font-medium text-primary" aria-hidden="true">
+            1
+          </span>
+          ¿Qué necesitas?
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {interestOptions.map((option) => {
+            const checked = interest === option.value;
+            return (
+              <label
+                key={option.value}
+                className={cn(
+                  "relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm leading-tight font-medium transition-colors",
+                  "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
+                  checked
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "bg-background text-foreground hover:border-primary/40 hover:bg-muted",
+                )}
+              >
+                <input
+                  type="radio"
+                  name="interest"
+                  value={option.value}
+                  checked={checked}
+                  onChange={() => setInterest(option.value)}
+                  required
+                  className="sr-only"
+                />
+                {option.label}
+              </label>
+            );
+          })}
+        </div>
+        <div className="mt-2">{fieldError("interest")}</div>
+      </fieldset>
+
+      <div className="mt-8 grid content-start gap-2">
+        <Label htmlFor="message" className="mb-2 gap-3 text-base font-semibold tracking-tight">
+          <span className="font-mono text-xs font-medium text-primary" aria-hidden="true">
+            2
+          </span>
+          Cuéntanos tu caso
+        </Label>
+        <Textarea
+          {...fieldProps("message")}
+          rows={4}
+          className={cn("min-h-32 px-3.5 py-3 text-base sm:text-sm", controlClass)}
+          placeholder="Qué haces hoy, qué te quita tiempo y qué te gustaría lograr."
+          required
+        />
+        {fieldError("message")}
+      </div>
+
+      <fieldset className="mt-9 grid gap-5 sm:grid-cols-2">
+        <legend className="mb-4 flex w-full items-center gap-3 text-base font-semibold tracking-tight text-foreground">
+          <span className="font-mono text-xs font-medium text-primary" aria-hidden="true">
+            3
+          </span>
+          ¿Dónde te respondemos?
         </legend>
         <div className="grid content-start gap-2">
           <Label htmlFor="name">Nombre</Label>
@@ -151,46 +222,6 @@ export function ContactForm({
           </Label>
           <Input {...fieldProps("phone")} type="tel" className={fieldClass} autoComplete="tel" />
           {fieldError("phone")}
-        </div>
-      </fieldset>
-
-      <fieldset className="mt-9 grid gap-5">
-        <legend className="mb-5 flex w-full items-center gap-3 font-mono text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-          <span className="text-primary">02</span> Tu solicitud
-          <span aria-hidden="true" className="h-px flex-1 bg-border" />
-        </legend>
-        <div className="grid content-start gap-2">
-          <Label htmlFor="interest">¿Qué necesitas?</Label>
-          <Select name="interest" value={interest} onValueChange={setInterest} required>
-            <SelectTrigger
-              id="interest"
-              aria-invalid={errors.interest ? true : undefined}
-              aria-describedby={errors.interest ? "interest-error" : undefined}
-              className={cn("w-full px-3.5 text-base data-[size=default]:h-12 sm:text-sm sm:data-[size=default]:h-11", controlClass)}
-            >
-              <SelectValue placeholder="Selecciona una opción" />
-            </SelectTrigger>
-            <SelectContent position="popper">
-              {interestOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value} className="py-2">
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {fieldError("interest")}
-        </div>
-
-        <div className="grid content-start gap-2">
-          <Label htmlFor="message">Mensaje</Label>
-          <Textarea
-            {...fieldProps("message")}
-            rows={5}
-            className={cn("min-h-36 px-3.5 py-3 text-base sm:text-sm", controlClass)}
-            placeholder="Cuéntanos sobre tu empresa y el proceso que quieres mejorar."
-            required
-          />
-          {fieldError("message")}
         </div>
       </fieldset>
 

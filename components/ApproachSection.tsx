@@ -11,7 +11,7 @@ const principles = values.filter((value) =>
 /** Enfoque de trabajo en la portada: etapas del proyecto y principios que lo guían. */
 export function ApproachSection() {
   return (
-    <section aria-labelledby="enfoque-titulo" className="border-b bg-muted/60 py-20 sm:py-28">
+    <section aria-labelledby="enfoque-titulo" className="border-y bg-muted/60 py-16 sm:py-24">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">

@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
 
 function ServicesIndex() {
   return (
-    <nav aria-label="Servicios en esta página" className="rounded-3xl border bg-card/90 p-2 shadow-surface backdrop-blur" data-hide-mobile-cta>
+    <nav aria-label="Servicios en esta página" className="rounded-3xl border bg-card/90 p-2 shadow-surface backdrop-blur">
       <p className="px-4 pt-3 pb-2 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
         En esta página
       </p>
@@ -62,14 +62,13 @@ export default function ServicesPage() {
         aside={<ServicesIndex />}
       />
 
-      <section aria-label="Servicios" className="py-16 sm:py-24" data-hide-mobile-cta>
+      <section aria-label="Servicios" className="py-16 sm:py-24">
         <Container className="grid gap-20 sm:gap-28">
           {services.map((service, index) => (
             <ServiceCard
               key={service.id}
               service={service}
               index={index + 1}
-              variant="detailed"
               headingLevel="h2"
               reverse={index % 2 === 1}
             />

@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionTitle } from "@/components/SectionTitle";
 import { ServiceVisual } from "@/components/ServiceVisual";
-import { TechnologyProjectsSection } from "@/components/TechnologyProjectsSection";
+import { technologyProjects, TechnologyProjectsSection } from "@/components/TechnologyProjectsSection";
 import { Button } from "@/components/ui/button";
 import { webApps } from "@/content/apps";
 import {
@@ -29,6 +29,14 @@ const description = hasAvailable
   ? "Usa hoy nuestras aplicaciones web y explora los productos de software para procesos empresariales, además de los proyectos de robótica e IoT."
   : "Usa hoy nuestras aplicaciones para cotizar, administrar arriendos, crear invitaciones y calcular costos. También puedes conocer el software en desarrollo y los proyectos de robótica e IoT.";
 
+/** Accesos del encabezado: solo los grupos que tienen contenido. */
+const sections = [
+  { label: "Listas para usar", count: webApps.length, href: "#aplicaciones" },
+  { label: "Productos disponibles", count: availableProducts.length, href: "#disponibles-titulo" },
+  { label: "En desarrollo", count: upcomingProducts.length, href: "#proximamente-titulo" },
+  { label: "Robótica e IoT", count: technologyProjects.length, href: "#proyectos-tecnologicos" },
+].filter((section) => section.count > 0);
+
 export const metadata: Metadata = pageMetadata({
   title: "Productos",
   description,
@@ -44,27 +52,27 @@ export default function ProductsPage() {
         title="Aplicaciones y software para tu día a día"
         description={description}
       >
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Badge tone="brand" dot>
-            {webApps.length} aplicaciones listas para usar
-          </Badge>
-          {hasAvailable && (
-            <Badge tone="brand" dot>
-              {availableProducts.length} {availableProducts.length === 1 ? "disponible" : "disponibles"}
-            </Badge>
-          )}
-          {upcomingProducts.length > 0 && (
-            <Badge tone="progress" dot>
-              {upcomingProducts.length} en desarrollo
-            </Badge>
-          )}
-        </div>
+        <nav aria-label="Secciones de esta página">
+          <ul className="flex flex-wrap gap-2">
+            {sections.map(({ label, count, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium text-foreground shadow-xs transition-colors hover:border-primary/40 hover:text-primary focus-visible:rounded-full"
+                >
+                  {label}
+                  <span className="text-muted-foreground tabular-nums">{count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </PageHeader>
 
       <AppsSection />
 
       {hasAvailable && (
-        <section aria-labelledby="disponibles-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
+        <section aria-labelledby="disponibles-titulo" className="pt-16 sm:pt-24">
           <Container>
             <h2 id="disponibles-titulo" className="text-2xl font-semibold tracking-tight text-foreground">
               Productos de software disponibles
@@ -87,7 +95,7 @@ export default function ProductsPage() {
       )}
 
       {upcomingProducts.length > 0 && (
-        <section aria-labelledby="proximamente-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
+        <section aria-labelledby="proximamente-titulo" className="pt-16 sm:pt-24">
           <Container>
             <SectionTitle
               id="proximamente-titulo"
@@ -145,7 +153,7 @@ export default function ProductsPage() {
 
       <TechnologyProjectsSection />
 
-      <section aria-labelledby="a-medida-titulo" className="pt-16 sm:pt-24" data-hide-mobile-cta>
+      <section aria-labelledby="a-medida-titulo" className="pt-16 sm:pt-24">
         <Container>
           <div className="relative isolate grid overflow-hidden rounded-3xl border border-primary/20 bg-brand-soft/60 lg:grid-cols-[1.1fr_1fr]">
             <div
